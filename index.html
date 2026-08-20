@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elo7 fechou? Descubra em 1 minuto pra onde migrar sua loja | Comparador grátis</title>
+<meta name="description" content="O Elo7 fechou em maio de 2026. Responda 5 perguntas rápidas e descubra, sem viés comercial, se o melhor caminho pra você é loja própria, marketplace grande ou vender direto pelo Instagram/WhatsApp." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://daniel-filius.github.io/elo7-migracao-comparador/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Elo7 fechou? Descubra em 1 minuto pra onde migrar sua loja" />
+<meta property="og:description" content="Comparador interativo e neutro pra artesãos que ficaram sem loja depois do fechamento do Elo7 (11/05/2026). 5 perguntas, 1 recomendação objetiva." />
+<meta property="og:url" content="https://daniel-filius.github.io/elo7-migracao-comparador/" />
+
+<style>
+  :root {
+    --brand: #7c3aed;
+    --brand-dark: #5b21b6;
+    --bg: #faf7ff;
+    --ink: #1f1530;
+    --muted: #6b6280;
+    --card: #ffffff;
+    --border: #e7defa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 20px 64px; }
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 { font-size: 1.6rem; margin: 8px 0 6px; }
+  header p { color: var(--muted); margin: 0; font-size: 0.98rem; }
+  .badge {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.06);
+  }
+  .progress {
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--brand);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+    width: 0%;
+  }
+  .question-count { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+  .question-text { font-size: 1.15rem; font-weight: 600; margin: 0 0 18px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    text-align: left;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    color: var(--ink);
+  }
+  .option-btn:hover { border-color: var(--brand); background: #f5eeff; }
+  .nav-row { display: flex; justify-content: space-between; margin-top: 20px; }
+  .btn-voltar {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .btn-voltar:disabled { visibility: hidden; }
+
+  .result-title { font-size: 1.4rem; margin: 4px 0 12px; }
+  .result-desc { color: var(--muted); margin-bottom: 20px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--brand);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+  }
+  .cta-btn:hover { background: var(--brand-dark); }
+  .secondary-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #f5eeff;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .restart-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  footer { text-align: center; margin-top: 32px; font-size: 0.78rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">Elo7 fechou em 11/05/2026</span>
+    <h1>Pra onde migrar sua loja depois do Elo7?</h1>
+    <p>5 perguntas rápidas, sem cadastro. Recomendação neutra — não somos nenhuma das plataformas comparadas.</p>
+  </header>
+
+  <div class="card">
+    <div id="quiz-view">
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="question-count" id="question-count"></div>
+      <p class="question-text" id="question-text"></p>
+      <div class="options" id="options"></div>
+      <div class="nav-row">
+        <button class="btn-voltar" id="btn-voltar">&larr; Voltar</button>
+      </div>
+    </div>
+
+    <div id="result-view" class="hidden">
+      <h2 class="result-title" id="result-title"></h2>
+      <p class="result-desc" id="result-desc"></p>
+      <a class="cta-btn" id="result-cta" href="#" target="_blank" rel="noopener sponsored"></a>
+      <div class="secondary-box hidden" id="secondary-box"></div>
+      <span class="restart-link" id="restart-link">Refazer o quiz</span>
+    </div>
+  </div>
+
+  <footer>
+    Ferramenta independente, sem vínculo com Elo7, Nuvemshop, Mercado Livre ou Shopee.
+    Alguns links de saída podem gerar comissão sem custo adicional pra você.
+    <br /><a href="https://github.com/daniel-filius/elo7-migracao-comparador" target="_blank" rel="noopener">Código no GitHub</a>
+  </footer>
+</div>
+
+<img id="evt-pixel-load" src="evt-quiz-iniciado.gif" alt="" width="1" height="1" style="position:absolute;left:-9999px;" />
+
+<script src="quiz-logic.js"></script>
+<script>
+(function () {
+  var answers = {};
+  var currentIndex = 0;
+
+  var quizView = document.getElementById("quiz-view");
+  var resultView = document.getElementById("result-view");
+  var progressFill = document.getElementById("progress-fill");
+  var questionCount = document.getElementById("question-count");
+  var questionText = document.getElementById("question-text");
+  var optionsEl = document.getElementById("options");
+  var btnVoltar = document.getElementById("btn-voltar");
+  var resultTitle = document.getElementById("result-title");
+  var resultDesc = document.getElementById("result-desc");
+  var resultCta = document.getElementById("result-cta");
+  var secondaryBox = document.getElementById("secondary-box");
+  var restartLink = document.getElementById("restart-link");
+
+  function fireBeacon(name) {
+    try {
+      var img = new Image();
+      img.src = name + "?t=" + Date.now();
+    } catch (e) { /* no-op: tracking nunca pode quebrar a UX */ }
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[currentIndex];
+    questionCount.textContent = "Pergunta " + (currentIndex + 1) + " de " + QUESTIONS.length;
+    questionText.textContent = q.texto;
+    progressFill.style.width = ((currentIndex) / QUESTIONS.length * 100) + "%";
+    optionsEl.innerHTML = "";
+    q.opcoes.forEach(function (opt) {
+      var btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt.label;
+      btn.setAttribute("data-valor", opt.valor);
+      btn.addEventListener("click", function () {
+        answers[q.id] = opt.valor;
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      });
+      optionsEl.appendChild(btn);
+    });
+    btnVoltar.disabled = currentIndex === 0;
+  }
+
+  btnVoltar.addEventListener("click", function () {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  });
+
+  function showResult() {
+    var rec = computeRecommendation(answers);
+    var top = RESULTADOS[rec.top];
+    progressFill.style.width = "100%";
+    quizView.classList.add("hidden");
+    resultView.classList.remove("hidden");
+    resultTitle.textContent = top.titulo;
+    resultDesc.textContent = top.descricao;
+    resultCta.textContent = top.cta;
+    resultCta.href = top.link;
+    resultCta.addEventListener("click", function () {
+      fireBeacon("evt-clique-saida-" + rec.top + ".gif");
+    });
+
+    if (rec.secondary) {
+      var sec = RESULTADOS[rec.secondary];
+      secondaryBox.classList.remove("hidden");
+      secondaryBox.textContent = "Também pode fazer sentido: " + sec.titulo + ".";
+    } else {
+      secondaryBox.classList.add("hidden");
+    }
+
+    fireBeacon("evt-quiz-concluido.gif");
+  }
+
+  restartLink.addEventListener("click", function () {
+    answers = {};
+    currentIndex = 0;
+    resultView.classList.add("hidden");
+    quizView.classList.remove("hidden");
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
